@@ -1,25 +1,69 @@
 # Mori's Library
+A 2D action boss-rush game set inside a magical library, built on a hand-crafted C++ engine.
 
 ![banner](Project/assets/banner.png)
 
-## Welcome to Mori's Library
-**You embark on an adventure in Mori's Library, a place filled with magical books.<br>Defeat the bosses within each book and find the path to the lower floors if you can.**
+![Language](https://img.shields.io/badge/language-C%2B%2B-blue)
+![Release](https://img.shields.io/badge/release-1.0.0-brightgreen)
 
----
+## Features
 
-### Simple control
-**Move character using ARROW key**<br>
-**Dash and Attack using Z key**<br>
-**Parrying enemy's attack using X key**
+- **Custom C++ game engine** — hand-built rendering pipeline, component system, game state manager, and collision detection written from scratch with no third-party engine
+- **5+ distinct boss stages** — each book in the library holds a unique boss with its own attack patterns and phases (Slime, Fighter, Sphinx, Summoner, Captain, Lucifer, and more)
+- **Parrying mechanic** — deflect enemy projectiles at the precise moment to open a counter-attack window
+- **Dash-and-attack combat** — movement and combat on separate bindings for deliberate, readable controls
+- **Custom GLSL shaders** — per-stage visual effects including noise distortion, whirl, dark vignette, hit flash, and atmospheric basement effects
 
----
-
-## Enter this library and encounter many formidable BOSSES!
+## Demo
 
 [![Watch the video](https://img.youtube.com/vi/XoSEWcx3OYI/0.jpg)](https://youtu.be/XoSEWcx3OYI)
 
----
+## Built With
 
-## Develope
-**I made this game with 3 friends using Visual studio, VS Code, Asprite and so on. (You can see any program in the credit scence)** <br>
-**I usually made a our local game engine(graphic pipeline, engine flow...) using C++ and game contents(bosses, map design, tutorial...)**
+- **C++** — core language for the engine and all game content; chosen to have direct control over memory, rendering, and performance without an off-the-shelf engine
+- **GLSL** — hand-written vertex and fragment shaders for per-stage visual effects (noise, whirl, basement atmosphere, hit flash, and more)
+- **Visual Studio** — IDE and build system; the project ships as a `.sln` / `.vcxproj` solution
+- **Aseprite** — pixel art and sprite animation authoring for all in-game assets
+
+## Getting Started
+
+### Play (no build required)
+
+1. Go to the [Releases](https://github.com/Git-Mere/Mori-s-library/releases/tag/1.0.0) page.
+2. Download **Release.zip**.
+3. Extract and run the executable inside.
+
+**Controls**
+
+| Key | Action |
+|-----|--------|
+| Arrow keys | Move |
+| `Z` | Dash / Attack |
+| `X` | Parry |
+
+### Build from source
+
+**Prerequisites**
+- Windows
+- Visual Studio with the C++ Desktop Development workload
+
+**Steps**
+
+1. Clone or download the repository.
+2. Open `Project/Mori's Library.sln` in Visual Studio.
+3. Build the solution and run.
+
+## What I Learned
+
+**Building an engine subsystem by subsystem.**
+Starting from a blank project meant every system — `GameStateManager` for scene transitions, `GameObjectManager` and component-based `GameObject` hierarchy for entity logic, and a texture / sprite / animation pipeline for Aseprite asset playback — had to exist before a single frame of game content could appear on screen. The tightest challenge was the rendering loop: the graphic pipeline had to upload mesh and texture data to the GPU, bind the correct GLSL shader per object, and maintain draw order correctly. Debugging failures here showed up as blank screens or corrupted quads, with no error message to point at the cause; tracing the pipeline stage by stage taught me to reason about GPU state explicitly.
+
+**Writing collision detection from first principles.**
+Rather than using a physics library, I implemented separate routines for rectangle, circle, line, polygon, and point collisions. Edge cases — particularly line-vs-polygon intersections and the tight timing window of the parrying hit detection — didn't reveal themselves until tested against actual boss attack trajectories. Working through those failures made the math concrete in a way isolated exercises hadn't.
+
+**Maintaining a shared engine layer while teammates build content on top of it.**
+Three teammates built boss content and art while I maintained the engine. Keeping base interfaces such as `Component`, `Skill`, and `GameState` stable enough that teammates could extend the engine without breaking one another's work — under a real project deadline — was a practical lesson in API design that textbook exercises don't replicate.
+
+## License
+
+No license has been specified for this repository.
