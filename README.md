@@ -6,6 +6,19 @@ A 2D action boss-rush game set inside a magical library, built on a hand-crafted
 ![Language](https://img.shields.io/badge/language-C%2B%2B-blue)
 ![Release](https://img.shields.io/badge/release-1.0.0-brightgreen)
 
+**[Download (Windows)](https://github.com/Git-Mere/Mori-s-library/releases/tag/1.0.0)** · **[Gameplay video](https://youtu.be/XoSEWcx3OYI)**
+
+## Highlights
+
+- Hand-written C++ engine on OpenGL 4.5 with no third-party engine
+- Collisions among 5 collider shapes resolved by polymorphic double dispatch onto 15 pairwise routines
+- 7 bosses built as finite state machines with 24 attack states, with bullet patterns generated from polar coordinates
+- Data-driven content: 148 sprite files and 156 animation files read by the engine's own parsers
+
+## My Role
+
+Team of 4 (DigiPen game project, Sep 2023 - Jul 2024). I was the **Game and Engine Design Leader**: I built and maintained the C++ engine (rendering, components, game states, collision, content pipeline) and wrote the engine manual, while three teammates built bosses and art on top of it.
+
 ## Features
 
 - **Custom C++ game engine** — hand-built rendering pipeline, component system, game state manager, and collision detection written from scratch with no third-party engine
